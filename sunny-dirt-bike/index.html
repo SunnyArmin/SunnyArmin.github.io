@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Dirt Bike — SunnyArmin Studio</title>
+  <meta name="description" content="A cheerful, 100% ad-free 3D dirt bike racer for iPhone and iPad (ages 4–6). Privacy Policy and Parent Support.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <style>
+    :root {
+      --sky-top: #1d90ff;
+      --sky-bot: #7ad3ff;
+      --navy: #142f54;
+      --navy-soft: #3c5473;
+      --sun: #ffde2e;
+      --orange: #ff7a18;
+      --orange-dark: #c95205;
+      --green: #22b554;
+      --green-dark: #15803b;
+      --bg: #f1f8ff;
+      --card: #ffffff;
+      --border: #d5e8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(20, 47, 84, 0.06);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .back-link img {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 rgba(20, 47, 84, 0.14);
+    }
+    .top-nav {
+      display: flex;
+      gap: 6px;
+    }
+    .top-nav a {
+      text-decoration: none;
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .top-nav a:hover { background: #e2f1ff; color: var(--navy); }
+
+    header.hero {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 46px 20px 44px;
+      border-bottom: 8px solid var(--green);
+    }
+    .app-icon {
+      width: 132px;
+      height: 132px;
+      border-radius: 32px;
+      border: 4px solid #fff;
+      box-shadow: 0 10px 24px rgba(12, 42, 82, 0.28);
+      display: block;
+      margin: 0 auto 14px;
+      object-fit: cover;
+    }
+    .studio {
+      display: inline-block;
+      background: rgba(20, 47, 84, 0.28);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      color: var(--sun);
+      text-shadow: 0 4px 0 var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0 auto 22px;
+      max-width: 600px;
+      font-size: 1.12rem;
+      font-weight: 600;
+      text-shadow: 0 2px 5px rgba(12, 42, 82, 0.30);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      background: #fff;
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 rgba(20, 47, 84, 0.18);
+    }
+    .cta-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-nav a {
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+    .cta-nav a.secondary {
+      background: var(--navy);
+      box-shadow: 0 4px 0 #0c1f38;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    section.card {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 rgba(20, 47, 84, 0.06);
+      border: 2px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    h3 {
+      margin: 20px 0 6px;
+      color: var(--navy);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .updated {
+      color: var(--navy-soft);
+      font-size: 0.9rem;
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .highlight-box {
+      background: #e9fbf0;
+      border: 2px solid #8be0a7;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-weight: 700;
+      color: #14532d;
+      margin: 14px 0;
+    }
+    .faq-item {
+      border-top: 1px solid #e4eef9;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 6px;
+    }
+    .contact-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    footer {
+      text-align: center;
+      color: var(--navy-soft);
+      font-size: 0.9rem;
+      padding: 16px 16px 42px;
+    }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../">
+        <img src="../assets/sunnyarmin-icon.png" alt="SunnyArmin Studio">
+        <span>&larr; SunnyArmin Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img class="app-icon" src="../assets/sunny-dirt-bike-icon.png" alt="Sunny Dirt Bike app icon">
+    <div class="studio">SunnyArmin Studio</div>
+    <h1>Sunny Dirt Bike</h1>
+    <p class="tagline">A cheerful, kid-friendly 3D dirt bike racer for iPhone &amp; iPad — made for ages 4–6.</p>
+    <div class="badges">
+      <span class="badge">100% Ad-Free</span>
+      <span class="badge">No In-App Purchases</span>
+      <span class="badge">No Tracking</span>
+      <span class="badge">Plays Offline</span>
+    </div>
+    <div class="cta-nav">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#support" class="secondary">Parent Support</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="about">
+      <h2>About the Game</h2>
+      <p>
+        <strong>Sunny Dirt Bike</strong> was built by a dad and his young rider so kids ages 4–6 can enjoy a bright, easy-to-control 3D racing game without pop-up ads, timers, or subscriptions.
+      </p>
+      <ul>
+        <li><strong>5 colorful 3D tracks + Practice Park:</strong> Sunny Dirt Park, Sandy Dunes, Forest Trail, Snowy Hills, and Volcano Island.</li>
+        <li><strong>3 kid-friendly control modes:</strong> Big Arrow buttons, smooth Finger Swipe, or Bluetooth game controller (MFi / Xbox / PlayStation).</li>
+        <li><strong>Picture-first Mega Garage:</strong> 6 vehicles (Dirt Bike, Monster Bike, Quad ATV, Snowmobile, Rocket Bike, Police Bike), helmet toppers, boost trails, wheels, and lucky race numbers (#1–#99).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Last updated: December 2026 &nbsp;&bull;&nbsp; SunnyArmin Studio</p>
+
+      <div class="highlight-box">
+        Short version: Sunny Dirt Bike collects ZERO personal data, shows NO ads, and works 100% offline.
+      </div>
+
+      <h3>Zero Data Collection</h3>
+      <ul>
+        <li>We do <strong>not</strong> collect, store, transmit, or sell any personal information.</li>
+        <li>There are <strong>no advertisements</strong>, <strong>no in-app purchases</strong>, <strong>no subscriptions</strong>, <strong>no user accounts</strong>, and <strong>no third-party analytics or tracking SDKs</strong>.</li>
+        <li>Rider name, bike customizations, stars, settings, and best lap times are saved <strong>only locally on your device</strong> and never leave your iPhone or iPad.</li>
+        <li>Sunny Dirt Bike does not request access to your camera, microphone, location, contacts, or photos.</li>
+      </ul>
+
+      <h3>Children's Privacy</h3>
+      <p>
+        Sunny Dirt Bike is designed for young children (ages 4–6) and complies with Apple's Kids Category guidelines and the Children's Online Privacy Protection Act (COPPA). Because no data is collected or transmitted off-device, no personal information from children or adults ever leaves the device.
+      </p>
+
+      <h3>Changes to This Policy</h3>
+      <p>
+        If we ever update this Privacy Policy, we will post the revised version on this page with an updated date.
+      </p>
+    </section>
+
+    <section class="card" id="support">
+      <h2>Parent Support &amp; FAQ</h2>
+
+      <div class="faq-item">
+        <h3>How do I switch between Arrows, Finger Swipe, and a Bluetooth Controller?</h3>
+        <p>Open <strong>Settings</strong> from the main menu and tap <strong>Arrows</strong>, <strong>Swipe</strong>, or <strong>Gamepad</strong>. For a Bluetooth controller, pair it first in your iPhone or iPad <strong>Settings → Bluetooth</strong> menu.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>I don't hear any sound — what should I check?</h3>
+        <p>Make sure the music and sound effect buttons in the top-right corner of the main menu are turned on, and check your device volume buttons. Sunny Dirt Bike plays audio even if the Ring/Silent switch is on.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I change the rider name?</h3>
+        <p>Tap <strong>Garage</strong> from the main menu, then tap the blue name pill near the top of the screen (with the pencil icon). You can type a name or pick one of the preset fun names.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the game work on airplanes or without Wi-Fi?</h3>
+        <p>Yes! Sunny Dirt Bike works 100% offline with no internet connection required.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Need help or have feedback?</h3>
+        <p>We love hearing from parents and young riders! Send us an email anytime:</p>
+        <a class="contact-btn" href="mailto:sunnyarmin.studio@gmail.com">sunnyarmin.studio@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SunnyArmin Studio &nbsp;&bull;&nbsp;
+    <a href="../">Studio Home</a> &nbsp;&bull;&nbsp;
+    <a href="https://github.com/SunnyArmin">github.com/SunnyArmin</a>
+  </footer>
+</body>
+</html>
