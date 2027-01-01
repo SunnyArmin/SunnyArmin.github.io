@@ -1,0 +1,6 @@
+# Files that must never be uploaded as public site assets.
+/.git
+/.gitignore
+/.DS_Store
+/.wrangler
+/wrangler.toml

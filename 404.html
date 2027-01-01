@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — SunnyArmin Studio</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <style>
+    :root {
+      --sky-top: #1d90ff;
+      --sky-mid: #4fc3ff;
+      --sky-bot: #9ce1ff;
+      --navy: #142f54;
+      --navy-soft: #3c5473;
+      --sun: #ffde2e;
+      --orange: #ff7a18;
+      --orange-dark: #c95205;
+      --bg: #f1f8ff;
+      --card: #ffffff;
+      --border: #d5e8ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 100%);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .card {
+      max-width: 500px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 28px;
+      border: 3px solid var(--border);
+      box-shadow: 0 12px 0 rgba(20, 47, 84, 0.14);
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      box-shadow: 0 6px 0 rgba(20, 47, 84, 0.14);
+      margin-bottom: 18px;
+    }
+
+    .code {
+      display: inline-block;
+      background: #e1f1ff;
+      color: #0e5bb5;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--sun);
+      text-shadow: 0 4px 0 var(--navy);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0 0 26px;
+      color: var(--navy-soft);
+      font-size: 1.02rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 12px 22px;
+      border-radius: 18px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--orange-dark);
+    }
+
+    .btn-soft {
+      background: #e8f3ff;
+      color: var(--navy);
+      box-shadow: 0 5px 0 #c2dcff;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <img class="logo" src="/assets/sunnyarmin-icon.png" alt="SunnyArmin Studio icon">
+      <div><span class="code">Error 404</span></div>
+      <h1>Oops! Off the Track</h1>
+      <p>We couldn’t find that page. Head back to the studio homepage or jump straight into Sunny Dirt Bike.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="/">Studio Home</a>
+        <a class="btn btn-soft" href="/sunny-dirt-bike/">Sunny Dirt Bike</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

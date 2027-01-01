@@ -1,0 +1,9 @@
+name = "sunnyarmin-site"
+compatibility_date = "2026-12-12"
+
+# Static site: no Worker script — Cloudflare serves the files in this
+# directory directly. not_found_handling makes unmatched paths serve
+# 404.html with a real 404 status.
+[assets]
+directory = "."
+not_found_handling = "404-page"
